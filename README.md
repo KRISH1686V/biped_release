@@ -33,12 +33,12 @@ Python 3.10+ (tested on Python 3.11) is recommended.
 
 ```bash
 python3 -m venv .venv
-source .venv/bin/activate
-pip install --upgrade pip
+source .venv/bin/activate          # Windows PowerShell: .\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-> **GPU training note:** All MuJoCo evaluations and tests run on CPU out of the box. For CUDA-accelerated training (`BipedRobot/fast/train.py`), install the matching CUDA PyTorch wheel (e.g., `pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cu118`).
+> **GPU training note:** All MuJoCo evaluations and tests run on CPU out of the box. For CUDA-accelerated training (`BipedRobot/fast/train.py`), install the matching CUDA PyTorch wheel (e.g., `python -m pip install "torch>=2.8.0,<3.0" --index-url https://download.pytorch.org/whl/cu126`).
 
 ---
 
@@ -49,14 +49,16 @@ All commands below assume your working directory is the cloned repository root.
 ### Watch the Robot Walk in 3D MuJoCo (One Command)
 
 ```bash
-# Launch live interactive 3D MuJoCo viewer (auto-saves walk_log.csv + summary.json under sim_logs/)
-# On headless machines without a display, automatically saves an animated walk_preview.gif instead.
-python scripts/watch_walk.py
+# Launch live interactive 3D MuJoCo window for the specified arm & seed (auto-saves walk_log.csv + summary.json under sim_logs/)
+python scripts/watch_walk.py --arm deploylong7mr17w --seed 11
 
-# Watch a mid-walk budget tightening switch (u = 1,1,1 -> 0,0,0 at t = 5 s) and save a GIF too
-python scripts/watch_walk.py --arm deploylong7mr17w --seed 11 --switch "1,1,1>0,0,0" --seconds 12 --gif
+# Watch a mid-walk budget tightening switch (u = 1,1,1 -> 0,0,0 at t = 5 s)
+python scripts/watch_walk.py --arm deploylong7mr17w --seed 11 --switch "1,1,1>0,0,0" --seconds 12
 
-# Watch another policy (e.g. episode-total baseline or hardware-ready policy)
+# Repeat continuously until you close the MuJoCo window
+python scripts/watch_walk.py --arm deploylong7mr17w --seed 11 --loop
+
+# Watch another arm (e.g. episode-total baseline or hardware-ready policy)
 python scripts/watch_walk.py --arm deploylong7mc17ep --seed 11
 python scripts/watch_walk.py --arm deploylong7mr18bGRcapsftA2W90 --seed 13
 ```
@@ -235,7 +237,7 @@ python3 robot_runner/run_policy.py robot_runner/policies/BEST_walker_main_real.n
 
 ## 6. Where Logs Are Stored
 
-- **Visual walks & `evaluate_sim.py` logs:** saved under `sim_logs/` in the repository root (`sim_logs/watch_<arm>_s<seed>_<timestamp>/walk_log.csv`, `summary.json`, and `walk_preview.gif`, plus `sim_logs/<arm>_s<seed>.json`). Exact file paths are printed at the end of every run.
+- **Visual walks & `evaluate_sim.py` logs:** saved under `sim_logs/` in the repository root (`sim_logs/watch_<arm>_s<seed>_<timestamp>/walk_log.csv` and `summary.json`, plus `sim_logs/<arm>_s<seed>.json`). Exact file paths are printed at the end of every run.
 - **Paper comparison / 60-s evaluation logs:** saved under `BipedRobot/evaluation/<outdir>/` (default `compare/`, `compare_long60_sw/`, or the folder passed via `--outdir`).
 - **Training logs & new checkpoints (`fast/train.py`, `fast/train_ppo.py`):** saved under `BipedRobot/runs/<exp_name>/seed_<seed>/` (`progress.csv`, `resolved_config.yaml`, `summary.json`) and `BipedRobot/checkpoints/<exp_name>/seed_<seed>/` (override via `--log_dir` / `--checkpoint_dir`).
 - **Real-robot hardware logs (`robot_runner/run_policy.py`):** saved to `~/policy_run_<YYYYMMDD_HHMMSS>/` (`log.csv`, `meta.json`) on the Raspberry Pi unless `--out <folder>` is specified.
