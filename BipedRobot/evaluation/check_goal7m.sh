@@ -1,0 +1,17 @@
+#!/bin/bash
+# Usage: check_goal7m.sh ARM SEED... As each 7.2M run ends, test it on the goal seeds used for plain 7.2M, 10000-10099, so the two are paired. Detached.
+A=$1; shift
+cd $(cd "$(dirname "$0")/../.." && pwd)
+PY=${PY:-python3}
+V=BipedRobot/evaluation
+G=$V/goal7m
+check() {
+  local S=$1 N=fast_${A}_20261102_seed$1
+  local F=BipedRobot/checkpoints/$N/seed_$S/sb3_her_final.pt
+  until [ -f $F ]; do sleep 60; done
+  sleep 10
+  nice -n 10 $PY $V/survive_eval.py ${A}_s$S $F BipedRobot/runs/$N/seed_$S/resolved_config.yaml $G/${A}_s$S.json medium 0 10 10000:10100 all_loose,all_mid,all_tight > $G/${A}_s$S.log 2>&1 || echo "FAIL ${A}_s$S" >> $G/fail.log
+}
+for S in "$@"; do check $S & done
+wait
+echo finished > $G/done_$A.log

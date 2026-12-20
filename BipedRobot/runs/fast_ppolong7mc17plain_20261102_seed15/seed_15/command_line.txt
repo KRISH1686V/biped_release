@@ -1,0 +1,1 @@
+fast/train_ppo.py --config config/v2_deploy_budget_alpha30_c17plain_fit.yaml --exp_name fast_ppolong7mc17plain_20261102_seed15 --seed 15 --n_envs 8 --total_steps 7200000 --log_dir runs --checkpoint_dir checkpoints --difficulty_ramp 0.26666666666666666 --match_sac_schedule

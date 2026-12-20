@@ -1,0 +1,31 @@
+{
+ "device": "cuda",
+ "mode": "graph",
+ "n_envs": 8,
+ "batch": 256,
+ "updates_per_env_step": 1.0,
+ "steps": 7200000,
+ "updates": 7194992,
+ "wall_s": 14545.813511629589,
+ "wall_post_warmup_s": 14534.476520239376,
+ "env_steps_per_s_post_warmup": 495.0293180480849,
+ "updates_per_s_post_warmup": 495.0293180480849,
+ "main_cores_used_post_warmup": 0.8345343776990898,
+ "sections_s_post_warmup": {
+  "act": 147.139,
+  "step_async": 72.204,
+  "updates": 243.583,
+  "step_wait": 2424.434,
+  "replay_add": 11583.74,
+  "bookkeeping": 59.759,
+  "export_log": 0.767
+ },
+ "gpu_mem_peak_mb": 2370.337792,
+ "load_at_end": [
+  24.68,
+  22.62,
+  18.22
+ ],
+ "parameter_digest": "ebb6186c01072a4a08f90b151bc323e9c390b0f8412409f295b0a081d730a21d",
+ "range_scale": 1.0
+}

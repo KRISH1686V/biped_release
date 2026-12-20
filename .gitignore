@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.DS_Store
+results_out/
+sim_logs/
+BipedRobot/evaluation/compare/
+BipedRobot/evaluation/compare_*/
+BipedRobot/evaluation/results_out/
+tmp/
